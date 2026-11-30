@@ -995,7 +995,7 @@ private struct ClientBrandIcon: View {
     let client: ClientIntegrations.Client
 
     var body: some View {
-        if let url = Bundle.module.url(forResource: client.assetName, withExtension: "png", subdirectory: "branding"),
+        if let url = Bundle.parley.url(forResource: client.assetName, withExtension: "png", subdirectory: "branding"),
            let image = NSImage(contentsOf: url) {
             Image(nsImage: image)
                 .resizable()

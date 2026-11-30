@@ -17,9 +17,9 @@ enum ClipPaths {
         if hasPCM(user) { return user }
         let parts = rel.split(separator: "/").map(String.init)
         if parts.count == 1 {
-            return Bundle.module.url(forResource: parts[0], withExtension: nil)
+            return Bundle.parley.url(forResource: parts[0], withExtension: nil)
         }
-        return Bundle.module.url(forResource: parts[1], withExtension: nil, subdirectory: parts[0])
+        return Bundle.parley.url(forResource: parts[1], withExtension: nil, subdirectory: parts[0])
     }
 
     static func pcmFiles(_ rel: String) -> [URL] {
@@ -34,4 +34,13 @@ enum ClipPaths {
         else { return false }
         return items.contains { $0.pathExtension == "pcm" }
     }
+}
+
+extension Bundle {
+    /// The app's resources. SwiftPM's `Bundle.module` looks only beside the .app (make-app.sh puts
+    /// the bundle in Contents/Resources) and in the absolute build folder baked in at compile time,
+    /// so an app built in a since-deleted worktree, or a release zip on another Mac, crashed at
+    /// launch. `.module` stays the fallback for `swift run` and the tests.
+    nonisolated static let parley: Bundle = Bundle.main.resourceURL
+        .flatMap { Bundle(url: $0.appendingPathComponent("Parley_Parley.bundle")) } ?? .module
 }

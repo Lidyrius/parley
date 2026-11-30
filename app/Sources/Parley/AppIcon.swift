@@ -20,7 +20,7 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
 
     /// Its picture, light or dark (Resources/branding/icon-<name>[-dark].png).
     func image(dark: Bool) -> NSImage? {
-        Bundle.module.url(forResource: "icon-\(rawValue)\(dark ? "-dark" : "")", withExtension: "png", subdirectory: "branding")
+        Bundle.parley.url(forResource: "icon-\(rawValue)\(dark ? "-dark" : "")", withExtension: "png", subdirectory: "branding")
             .flatMap(NSImage.init(contentsOf:))
     }
 
@@ -34,7 +34,7 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
 
     /// The menu-bar symbol (menuleiste.svg) as a template: the menu bar tints it.
     @MainActor static let menuBarImage: NSImage = {
-        let image = Bundle.module.url(forResource: "menubar", withExtension: "svg", subdirectory: "branding")
+        let image = Bundle.parley.url(forResource: "menubar", withExtension: "svg", subdirectory: "branding")
             .flatMap(NSImage.init(contentsOf:))
             ?? NSImage(systemSymbolName: "waveform", accessibilityDescription: "Parley")!
         image.size = NSSize(width: 18, height: 18)

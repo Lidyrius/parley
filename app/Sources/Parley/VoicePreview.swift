@@ -59,7 +59,7 @@ enum VoicePreview {
     }
 
     private static func playBundled(_ voice: String) {
-        guard let url = Bundle.module.url(forResource: voice, withExtension: "mp3", subdirectory: "voice-previews") else { return }
+        guard let url = Bundle.parley.url(forResource: voice, withExtension: "mp3", subdirectory: "voice-previews") else { return }
         playFile(url)
     }
     private static func playFile(_ url: URL) {
